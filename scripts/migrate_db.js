@@ -65,7 +65,7 @@ async function migrateFeedback() {
       updates.userId = FieldValue.delete();
       needsUpdate = true;
     }
-    
+
     if (data.interviewId && !data.feedbackInterviewId) {
       updates.feedbackInterviewId = data.interviewId;
       updates.interviewId = FieldValue.delete();

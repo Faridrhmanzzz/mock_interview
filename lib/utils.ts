@@ -22,23 +22,32 @@ const checkIconExists = async (url: string) => {
   }
 };
 
+const resolveTechIconUrl = async (tech: string) => {
+  const normalized = normalizeTechName(tech);
+  if (!normalized) return "/tech.svg";
+  if (normalized.startsWith("/")) return normalized;
+
+  const candidates = [
+    `${techIconBaseURL}/${normalized}/${normalized}-original.svg`,
+    `${techIconBaseURL}/${normalized}/${normalized}-plain.svg`,
+  ];
+
+  for (const url of candidates) {
+    if (await checkIconExists(url)) {
+      return url;
+    }
+  }
+
+  return "/tech.svg";
+};
+
 export const getTechLogos = async (techArray: string[]) => {
-  const logoURLs = techArray.map((tech) => {
-    const normalized = normalizeTechName(tech);
-    return {
+  return Promise.all(
+    techArray.map(async (tech) => ({
       tech,
-      url: `${techIconBaseURL}/${normalized}/${normalized}-original.svg`,
-    };
-  });
-
-  const results = await Promise.all(
-      logoURLs.map(async ({ tech, url }) => ({
-        tech,
-        url: (await checkIconExists(url)) ? url : "/tech.svg",
-      }))
+      url: await resolveTechIconUrl(tech),
+    }))
   );
-
-  return results;
 };
 
 export const getRandomInterviewCover = () => {

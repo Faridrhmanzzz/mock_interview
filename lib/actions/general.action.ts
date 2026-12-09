@@ -17,23 +17,6 @@ export async function getInterviewsByUserId(userId: string): Promise<Interview[]
     })) as Interview[];
 }
 
-export async function getLatestInterviews(params: GetLatestInterviewsParams): Promise<Interview[] | null> {
-    const { userId, limit = 20 } = params;
-
-    const interviews = await db
-        .collection('interviews')
-        .orderBy('createdAt', 'desc')
-        .where('finalized', '==', true)
-        .where('interviewUserId', '==', userId)
-        .limit(limit)
-        .get();
-
-    return interviews.docs.map((doc) => ({
-        interviewId: doc.id,
-        ...doc.data()
-    })) as Interview[];
-}
-
 export async function getInterviewsById(id: string): Promise<Interview | null> {
     const interview = await db
         .collection('interviews')
@@ -113,25 +96,6 @@ export async function createFeedback(params: CreateFeedbackParams) {
         console.error('Error saving feedback', e)
         return { success: false }
     }
-}
-
-export async function getFeedbackByInterviewId(params: GetFeedbackByInterviewIdParams): Promise<Feedback | null> {
-    const { interviewId, userId } = params;
-
-    const feedback = await db
-        .collection('feedback')
-        .where('feedbackInterviewId', '==', interviewId)
-        .where('feedbackUserId', '==', userId)
-        .limit(1)
-        .get();
-
-    // Kembalikan null jika feedback tidak ditemukan
-    if (feedback.empty) return null;
-
-    const feedbackDoc = feedback.docs[0];
-    return {
-        feedbackId: feedbackDoc.id, ...feedbackDoc.data()
-    } as Feedback;
 }
 
 export async function getAllFeedbackByInterviewId(params: GetFeedbackByInterviewIdParams): Promise<Feedback[] | null> {

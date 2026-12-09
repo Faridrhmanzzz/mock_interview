@@ -5,8 +5,8 @@ import Image from 'next/image';
 import { cn } from "@/lib/utils";
 import { useRouter } from "next/navigation";
 import { vapi } from '@/lib/vapi.sdk';
-import {interviewer} from "@/constants"
-import {createFeedback} from "@/lib/actions/general.action";
+import { interviewer } from "@/constants"
+import { createFeedback } from "@/lib/actions/general.action";
 
 enum CallStatus {
     INACTIVE = 'INACTIVE',
@@ -32,15 +32,15 @@ interface AgentProps {
 }
 
 const Agent = ({
-                   userName,
-                   userId,
-                   type,
-                   interviewId,
-                   questions,
-                   role,
-                   level,
-                   techstack
-               }: AgentProps) => {
+    userName,
+    userId,
+    type,
+    interviewId,
+    questions,
+    role,
+    level,
+    techstack
+}: AgentProps) => {
 
     const router = useRouter();
 
@@ -49,7 +49,7 @@ const Agent = ({
     const [messages, setMessages] = useState<SavedMessage[]>([]);
     const [error, setError] = useState<string | null>(null);
 
-    // 🔥 HANDLE EVENTS VAPI
+    //  HANDLE EVENTS VAPI
     useEffect(() => {
 
         const onCallStart = () => {
@@ -83,7 +83,7 @@ const Agent = ({
             console.error("Error keys:", Object.keys(err));
             console.error("Error message:", err?.message);
             console.error("Error code:", err?.code || err?.statusCode);
-            setError("Terjadi kesalahan saat call.");
+            setError("An error occurred during the call.");
             setCallStatus(CallStatus.FINISHED);
         };
 
@@ -109,13 +109,13 @@ const Agent = ({
         console.log('Generate feedback here.');
 
         // TODO : Create a server action that generates feedback
-        const {success, feedbackId: id} = await createFeedback({
+        const { success, feedbackId: id } = await createFeedback({
             interviewId: interviewId!,
             userId: userId!,
             transcript: messages
         })
 
-        if (success && id){
+        if (success && id) {
             router.push(`/interview/${interviewId}/feedback`);
         } else {
             console.log('Error saving feedback');
@@ -124,8 +124,8 @@ const Agent = ({
     }
     // 🔁 REDIRECT SETELAH CALL SELESAI
     useEffect(() => {
-        if (callStatus === CallStatus.FINISHED){
-            if (type === 'generate'){
+        if (callStatus === CallStatus.FINISHED) {
+            if (type === 'generate') {
                 router.push('/')
             } else {
                 handleGenerateFeedback(messages);
@@ -137,9 +137,30 @@ const Agent = ({
     const handleCall = async () => {
         try {
             setError(null);
+
+            // Pre-check microphone access before initiating Vapi call
+            if (navigator?.mediaDevices?.getUserMedia) {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    // Immediately release the hardware track so Vapi/Daily gets clean exclusive access
+                    stream.getTracks().forEach((track) => track.stop());
+                } catch (permErr: any) {
+                    if (permErr.name === 'NotAllowedError' || permErr.name === 'PermissionDeniedError') {
+                        setError("Microphone access denied. Please allow microphone access in your browser settings to continue.");
+                        setCallStatus(CallStatus.INACTIVE);
+                        return;
+                    }
+                    if (permErr.name === 'NotFoundError' || permErr.name === 'DevicesNotFoundError') {
+                        setError("No microphone found. Please connect a microphone to continue.");
+                        setCallStatus(CallStatus.INACTIVE);
+                        return;
+                    }
+                }
+            }
+
             setCallStatus(CallStatus.CONNECTING);
 
-            if (type === 'generate'){
+            if (type === 'generate') {
                 // Tambahkan ini sementara di handleCall sebelum vapi.start
                 console.log("Assistant ID:", process.env.NEXT_PUBLIC_VAPI_ASSISTANT_ID);
                 await vapi.start(process.env.NEXT_PUBLIC_VAPI_ASSISTANT_ID!, {
@@ -174,7 +195,7 @@ const Agent = ({
 
         } catch (err) {
             console.error("❌ Failed to start call:", err);
-            setError("Gagal memulai panggilan.");
+            setError("Failed to start the call. Please try again.");
             setCallStatus(CallStatus.INACTIVE);
         }
     };
@@ -202,11 +223,11 @@ const Agent = ({
                 <div className="card-interviewer">
                     <div className="avatar">
                         <Image
-                            src="/ai-avatar.png"
+                            src="/ai-avatar-v2.png"
                             alt="AI"
-                            width={65}
-                            height={54}
-                            className="object-cover"
+                            width={540}
+                            height={540}
+                            className="relative z-10 rounded-full object-cover size-[120px]"
                         />
                         {isSpeaking && <span className="animate-speak"></span>}
                     </div>
@@ -216,11 +237,11 @@ const Agent = ({
                 <div className="card-border">
                     <div className="card-content">
                         <Image
-                            src="/user-avatar.png"
+                            src="/user-avatar-v2.png"
                             alt="User"
                             width={540}
                             height={540}
-                            className="rounded-full object-cover size-[120px]"
+                            className="rounded-full object-cover object-top size-[120px]"
                         />
                         <h3>{userName}</h3>
                     </div>

@@ -18,14 +18,16 @@ const Page = async ({ params }: RouteParams) => {
             <div className="flex flex-row gap-4 justify-between">
                 <div className="flex flex-row gap-4 items-center max-sm:flex-col">
                     <div className="flex flex-row gap-4 items-center">
-                        <Image
-                            src={interview.coverImage || getRandomInterviewCover()}
-                            alt="cover-image"
-                            width={40}
-                            height={40}
-                            className="rounded-full object-cover size-[40px]"
-                        />
-                        <h3 className="capitalize font-bold text-xl">{interview.role} Interview</h3>
+                        <div className="size-[40px] rounded-full border border-[#E2D6CC] bg-white p-1.5 flex items-center justify-center overflow-hidden shrink-0">
+                            <Image
+                                src={interview.coverImage || getRandomInterviewCover()}
+                                alt="cover-image"
+                                width={40}
+                                height={40}
+                                className="size-full object-contain"
+                            />
+                        </div>
+                        <h3 className="capitalize font-bold text-xl text-[#2F4156]">{interview.role} Interview</h3>
                     </div>
 
                     <DisplayTechIcons techStack={interview.techstack} />

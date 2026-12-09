@@ -26,7 +26,7 @@ const FormField = <T extends FieldValues>({ control, name, label, placeholder, t
                         {...field}
                     />
                 </FormControl>
-                <FormMessage />
+                <FormMessage name={name} />
             </FormItem>
         )}
     />

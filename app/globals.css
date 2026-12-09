@@ -262,7 +262,7 @@
     }
 
     .root-layout {
-        @apply flex mx-auto max-w-7xl flex-col gap-12 my-12 px-16 max-sm:px-4 max-sm:my-8;
+        @apply flex mx-auto max-w-7xl flex-col gap-12 py-12 px-16 max-sm:px-4 max-sm:py-8;
     }
 
     .card-cta {
@@ -320,6 +320,29 @@
 
 @utility animate-fadeIn {
     animation: fadeIn 0.3s ease-in-out;
+}
+
+.vertical-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(59, 48, 43, 0.35) rgba(59, 48, 43, 0.1);
+}
+
+.vertical-scrollbar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.vertical-scrollbar::-webkit-scrollbar-track {
+    background: rgba(59, 48, 43, 0.1);
+    border-radius: 9999px;
+}
+
+.vertical-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(59, 48, 43, 0.32);
+    border-radius: 9999px;
+}
+
+.vertical-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(59, 48, 43, 0.55);
 }
 
 @keyframes fadeIn {

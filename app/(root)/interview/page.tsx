@@ -13,7 +13,7 @@ const Page = async () => {
 
     return (
         <>
-            <h3>Interview Generation</h3>
+            <h3 className="text-[#2F4156]">Interview Generation</h3>
 
             <Agent
                 userName={user.name || "User"}

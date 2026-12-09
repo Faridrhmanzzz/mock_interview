@@ -5,6 +5,7 @@ import { signOut as firebaseSignOut } from 'firebase/auth';
 import { auth } from '@/firebase/client';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
+import { Button } from '@/components/ui/button';
 
 const LogoutButton = () => {
     const router = useRouter();
@@ -13,19 +14,22 @@ const LogoutButton = () => {
         try {
             await serverSignOut();
             await firebaseSignOut(auth);
-            toast.success('Berhasil logout');
+            toast.success('Logout Successfully');
             router.push('/sign-in');
             router.refresh();
         } catch (err) {
-            toast.error('Gagal logout, coba lagi');
+            toast.error('Logout Failed, Please Try Again');
             console.error(err);
         }
     };
 
     return (
-        <button onClick={handleLogout} className="text-primary-100 cursor-pointer">
+        <Button
+            onClick={handleLogout}
+            className="w-fit rounded-full border border-[#567C8D] bg-[#567C8D] text-white hover:bg-[#C8D9E6] hover:text-[#2F4156] font-bold px-5 min-h-10 cursor-pointer transition-colors"
+        >
             Logout
-        </button>
+        </Button>
     );
 };
 

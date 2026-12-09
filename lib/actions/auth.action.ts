@@ -1,20 +1,20 @@
 'use server';
 
-import {db, auth} from "@/firebase/admin";
-import {cookies} from "next/headers";
+import { db, auth } from "@/firebase/admin";
+import { cookies } from "next/headers";
 
 const ONE_WEEK = 60 * 60 * 24 * 7;
 
-export async function signUp(params: SignUpParams){
+export async function signUp(params: SignUpParams) {
     const { uid, name, email } = params;
 
     try {
         const userRecord = await db.collection('users').doc(uid).get();
 
-        if(userRecord.exists){
-            return{
+        if (userRecord.exists) {
+            return {
                 success: false,
-                message: 'User already exists. Please sign in instead.'
+                message: 'This email is already registered. Please sign in.'
             }
         }
 
@@ -29,10 +29,10 @@ export async function signUp(params: SignUpParams){
     } catch (e: any) {
         console.error('Error creating user', e);
 
-        if(e.code === 'auth/email-already-exists'){
+        if (e.code === 'auth/email-already-exists') {
             return {
                 success: false,
-                message: 'This email is already in use.'
+                message: 'This email is already registered. Please sign in.'
             }
         }
 
@@ -56,6 +56,15 @@ export async function signIn(params: SignInParams){
             }
         }
 
+        const userDoc = await db.collection('users').doc(userRecord.uid).get();
+
+        if (!userDoc.exists) {
+            return {
+                success: false,
+                message: 'User does not exist. Create an account instead.'
+            }
+        }
+
         await setSessionCookie(idToken);
 
         // TAMBAHAN: Return success agar sinkron dengan UI
@@ -73,7 +82,7 @@ export async function signIn(params: SignInParams){
     }
 }
 
-export async function setSessionCookie(idToken: string){
+export async function setSessionCookie(idToken: string) {
     const cookieStore = await cookies();
 
     const sessionCookie = await auth.createSessionCookie(idToken, {
@@ -89,14 +98,14 @@ export async function setSessionCookie(idToken: string){
     })
 }
 
-export async function getCurrentUser(): Promise<User | null>{
+export async function getCurrentUser(): Promise<User | null> {
     const cookieStore = await cookies();
 
     const sessionCookie = cookieStore.get('session')?.value;
 
-    if(!sessionCookie) return null;
+    if (!sessionCookie) return null;
 
-    try{
+    try {
         const decodedClaims = await auth.verifySessionCookie(sessionCookie, true);
 
         // FIX: Hapus titik menggantung setelah db
@@ -112,49 +121,19 @@ export async function getCurrentUser(): Promise<User | null>{
             ...userRecord.data(),
             userId: userRecord.id,
         } as User;
-    } catch (e){
+    } catch (e) {
         console.log(e)
         return null;
     }
 }
 
-export async function isAuthenticated(){
+export async function isAuthenticated() {
     const user = await getCurrentUser();
 
     return !!user;
 }
 
-export async function signOut(){
+export async function signOut() {
     const cookieStore = await cookies();
     cookieStore.delete('session');
 }
-
-// export async function getInterviewsByUserId(userId: string): Promise<Interview[] | null> {
-//     const interviews = await db
-//         .collection('interviews')
-//         .where('userId', '==', userId) // Hapus tanda titik koma di sini
-//         .orderBy('createdAt', 'desc')
-//         .get();
-//
-//     return interviews.docs.map((doc) => ({
-//         id: doc.id,
-//         ...doc.data()
-//     })) as Interview[];
-// }
-//
-// export async function getLatestInterviews(params: getLatestInterviewsParams): Promise<Interview[] | null> {
-//     const { userId, limit = 20 } = params;
-//
-//     const interviews = await db
-//         .collection('interviews')
-//         .orderBy('createdAt', 'desc')
-//         .where('finalized', '==', true) // Hapus tanda titik koma di sini
-//         .where('userId', '!=', userId)
-//         .limit(limit)
-//         .get();
-//
-//     return interviews.docs.map((doc) => ({
-//         id: doc.id,
-//         ...doc.data()
-//     })) as Interview[];
-// }

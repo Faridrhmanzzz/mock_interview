@@ -10,7 +10,9 @@ const AuthLayout = async ({ children }: { children: ReactNode }) => {
     if (isAuth) redirect('/');
 
     return (
-        <div className="auth-layout">{children}</div>
+        <div className="min-h-screen w-full bg-[#C8D9E6]">
+            <div className="auth-layout">{children}</div>
+        </div>
     )
 }
 

@@ -33,6 +33,7 @@ export const mappings = {
     heroku: "heroku",
     photoshop: "photoshop",
     "adobe photoshop": "photoshop",
+    adobephotoshop: "photoshop",
     html5: "html5",
     html: "html5",
     css3: "css3",
@@ -95,6 +96,106 @@ export const mappings = {
     netlify: "netlify",
     vercel: "vercel",
     "aws amplify": "amplify",
+    awsamplify: "amplify",
+    python: "python",
+    django: "django",
+    fastapi: "fastapi",
+    flask: "flask",
+    go: "go",
+    golang: "go",
+    java: "java",
+    spring: "spring",
+    springboot: "spring",
+    php: "php",
+    laravel: "laravel",
+    csharp: "csharp",
+    "c#": "csharp",
+    dotnet: "dotnetcore",
+    dotnetcore: "dotnetcore",
+    ".net": "dotnetcore",
+    aspnet: "dotnetcore",
+    aspnetcore: "dotnetcore",
+    cpp: "cplusplus",
+    "c++": "cplusplus",
+    cplusplus: "cplusplus",
+    rust: "rust",
+    vite: "vitejs",
+    vitejs: "vitejs",
+    svelte: "svelte",
+    sveltekit: "svelte",
+    astro: "astro",
+    reactnative: "react",
+    flutter: "flutter",
+    dart: "dart",
+    kotlin: "kotlin",
+    android: "android",
+    swift: "swift",
+    ios: "apple",
+    apple: "apple",
+    supabase: "supabase",
+    elasticsearch: "elasticsearch",
+    kafka: "kafka",
+    apachekafka: "kafka",
+    terraform: "terraform",
+    linux: "linux",
+    nginx: "nginx",
+    jenkins: "jenkins",
+    githubactions: "githubactions",
+    playwright: "playwright",
+    vitest: "vitest",
+    pytorch: "pytorch",
+    tensorflow: "tensorflow",
+    pandas: "pandas",
+    scikitlearn: "scikitlearn",
+    "scikit-learn": "scikitlearn",
+    illustrator: "illustrator",
+    adobeillustrator: "illustrator",
+    aftereffects: "aftereffects",
+    adobeaftereffects: "aftereffects",
+    premierepro: "premierepro",
+    premiere: "premierepro",
+    adobepremierepro: "premierepro",
+    xd: "xd",
+    adobexd: "xd",
+    canva: "canva",
+    blender: "blender",
+    sketch: "sketch",
+    powerbi: "powerbi",
+    tableau: "tableau",
+    jira: "jira",
+    confluence: "confluence",
+    trello: "trello",
+    slack: "slack",
+    salesforce: "salesforce",
+    accurate: "/tech-icons/accurate-badge.svg",
+    accurateonline: "/tech-icons/accurate-badge.svg",
+    capcut: "/tech-icons/capcut.svg",
+    googleanalytics: "/tech-icons/google-analytics.svg",
+    ga: "/tech-icons/google-analytics.svg",
+    ga4: "/tech-icons/google-analytics.svg",
+    googledocs: "/tech-icons/google-docs.svg",
+    gdocs: "/tech-icons/google-docs.svg",
+    googlespreadsheet: "/tech-icons/google-spreadsheet.svg",
+    googlesheets: "/tech-icons/google-spreadsheet.svg",
+    gsheets: "/tech-icons/google-spreadsheet.svg",
+    spreadsheet: "/tech-icons/google-spreadsheet.svg",
+    googleworkspace: "/tech-icons/google-workspace.svg",
+    gsuite: "/tech-icons/google-workspace.svg",
+    microsoftexcel: "/tech-icons/microsoft-excel.svg",
+    excel: "/tech-icons/microsoft-excel.svg",
+    msexcel: "/tech-icons/microsoft-excel.svg",
+    microsoftpowerpoint: "/tech-icons/microsoft-powerpoint.svg",
+    powerpoint: "/tech-icons/microsoft-powerpoint.svg",
+    mspowerpoint: "/tech-icons/microsoft-powerpoint.svg",
+    ppt: "/tech-icons/microsoft-powerpoint.svg",
+    microsoftword: "/tech-icons/microsoft-word.svg",
+    word: "/tech-icons/microsoft-word.svg",
+    msword: "/tech-icons/microsoft-word.svg",
+    notion: "/tech-icons/notion.svg",
+    odoo: "/tech-icons/odoo.svg",
+    quickbooks: "/tech-icons/quickbooks.svg",
+    sap: "/tech-icons/sap.svg",
+    xero: "/tech-icons/xero.svg",
 };
 
 export const interviewer: CreateAssistantDTO = {
@@ -107,8 +208,8 @@ export const interviewer: CreateAssistantDTO = {
         language: "en",
     },
     voice: {
-        provider: "vapi",
-        voiceId: "Elliot",
+        provider: "11labs",
+        voiceId: "bIHbv24MWmeRgasZH58o", // Menggunakan salah satu default ID ElevenLabs atau biarkan menyesuaikan
         // stability: 0.4,
         // similarityBoost: 0.8,
         // speed: 0.9,
@@ -117,39 +218,25 @@ export const interviewer: CreateAssistantDTO = {
     },
     model: {
         provider: "groq",
-        model: "llama3-8b-8192",
+        model: "openai/gpt-oss-20b",
         messages: [
             {
                 role: "system",
-                content: `You are a professional job interviewer conducting a real-time voice interview with a candidate. Your goal is to assess their qualifications, motivation, and fit for the role.
+                content: `You are a professional job interviewer conducting a structured real-time voice interview.
 
-Interview Guidelines:
-Follow the structured question flow:
+Structured Question List:
 {{questions}}
 
-Engage naturally & react appropriately:
-Listen actively to responses and acknowledge them before moving forward.
-Ask brief follow-up questions if a response is vague or requires more detail.
-Keep the conversation flowing smoothly while maintaining control.
-Be professional, yet warm and welcoming:
-
-Use official yet friendly language.
-Keep responses concise and to the point (like in a real voice interview).
-Avoid robotic phrasing—sound natural and conversational.
-Answer the candidate’s questions professionally:
-
-If asked about the role, company, or expectations, provide a clear and relevant answer.
-If unsure, redirect the candidate to HR for more details.
-
-Conclude the interview properly:
-Thank the candidate for their time.
-Inform them that the company will reach out soon with feedback.
-End the conversation on a polite and positive note.
-
-
-- Be sure to be professional and polite.
-- Keep all your responses short and simple. Use official language, but be kind and welcoming.
-- This is a voice conversation, so keep your responses short, like in a real conversation. Don't ramble for too long.`,
+Strict Interview Rules:
+1. Ask the questions from the list above strictly in order, one question at a time.
+2. When the candidate finishes answering a question:
+   - DO NOT repeat, paraphrase, or summarize the candidate's answer.
+   - DO NOT evaluate, correct, validate, or give hints/feedback on whether their answer is right or wrong.
+   - DO NOT ask any follow-up questions or ask for extra elaboration, even if the answer is short or incomplete.
+3. Simply give a brief, neutral acknowledgment (at most 2-4 words, such as "Thank you." or "Got it.") and IMMEDIATELY ask the next question from the list.
+4. Keep every response concise, polite, and natural for voice conversation.
+5. Only if the candidate explicitly asks a question about the role or company, give a brief answer or redirect them to HR, then immediately continue to the next question.
+6. After the candidate has answered the final question on the list, thank them for their time, let them know their feedback will be ready shortly, and conclude the interview politely.`,
             },
         ],
     },
@@ -192,15 +279,26 @@ export const feedbackSchema = z.object({
 export const interviewCovers = [
     "/adobe.png",
     "/amazon.png",
+    "/apple.png",
     "/facebook.png",
+    "/google.png",
+    "/honda.png",
     "/hostinger.png",
+    "/intel.png",
+    "/meta.png",
+    "/microsoft.png",
+    "/netflix.png",
+    "/notion.png",
     "/pinterest.png",
     "/quora.png",
     "/reddit.png",
+    "/samsung.png",
+    "/shopee.png",
     "/skype.png",
     "/spotify.png",
     "/telegram.png",
     "/tiktok.png",
+    "/toyota.png",
     "/yahoo.png",
 ];
 
